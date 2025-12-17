@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VJ DAVE | THE THUNDER</title>
+    
+    <!-- Tailwind CSS (The Engine) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts: 'Anton' for impact, 'Outfit' for modern readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#1B2038',   /* Official Logo Navy */
+                            dark: '#02040a',   /* Deepest Black */
+                            accent: '#ffffff', /* High contrast white */
+                            gold: '#D4AF37'    /* Gold for awards */
+                        }
+                    },
+                    fontFamily: {
+                        header: ['Anton', 'sans-serif'],
+                        body: ['Outfit', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(2,4,10,0.3), rgba(2,4,10,0.9)), url('images/hero.jpg')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for specialized effects -->
+    <style>
+        /* Base Settings */
+        body {
+            background-color: #02040a;
+            color: #e2e8f0;
+        }
+
+        /* --- HERO IMAGE HANDLING --- */
+        .hero-section {
+            /* This ensures the image covers the screen but stays dark enough for text */
+            background-image: linear-gradient(to bottom, rgba(27, 32, 56, 0.4), rgba(2, 4, 10, 1)), url('images/hero.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed; /* Parallax effect on desktop */
+            position: relative;
+        }
+
+        /* Mobile Fix for Hero Background (prevents jitter) */
+        @media (max-width: 768px) {
+            .hero-section {
+                background-attachment: scroll;
+                background-position: top center;
+            }
+        }
+
+        /* --- TYPOGRAPHY EFFECTS --- */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+        }
+        
+        /* --- UTILITIES --- */
+        .glass-nav {
+            background: rgba(27, 32, 56, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-up {
+            animation: fadeUp 0.8s ease-out forwards;
+            opacity: 0; /* Start hidden */
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="font-body antialiased overflow-x-hidden">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-white rounded-full opacity-0 group-hover:opacity-20 blur-md transition duration-500"></div>
+                    <img src="images/logo.png" alt="VJ Dave" class="relative h-12 w-12 bg-white rounded-full p-0.5 object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-header text-xl text-white tracking-wider leading-none uppercase">VJ Dave</span>
+                    <span class="text-[10px] text-gray-400 tracking-[0.2em] uppercase">The Thunder</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-white hover:underline underline-offset-8 decoration-2 transition">Story</a>
+                <a href="#mixes" class="text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-white hover:underline underline-offset-8 decoration-2 transition">Mixes</a>
+                <a href="#portfolio" class="text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-white hover:underline underline-offset-8 decoration-2 transition">Gigs</a>
+                <a href="#contact" class="bg-white text-brand-navy px-6 py-2.5 font-bold uppercase text-xs tracking-widest hover:bg-gray-200 transition transform hover:scale-105">Book Now</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-navy border-t border-white/10 absolute w-full left-0 top-full shadow-2xl">
+            <div class="flex flex-col p-6 space-y-4">
+                <a href="#about" class="text-white font-header text-xl tracking-wide border-b border-white/5 pb-2">Story</a>
+                <a href="#mixes" class="text-white font-header text-xl tracking-wide border-b border-white/5 pb-2">Mixes</a>
+                <a href="#portfolio" class="text-white font-header text-xl tracking-wide border-b border-white/5 pb-2">Portfolio</a>
+                <a href="#contact" class="bg-white text-brand-navy text-center py-4 font-bold uppercase tracking-widest mt-4">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Fixed & Robust) -->
+    <header class="hero-section h-screen min-h-[650px] flex items-center justify-center text-center px-4">
+        <div class="max-w-4xl w-full pt-20">
+            
+            <!-- Badge -->
+            <div class="animate-up delay-100 flex justify-center mb-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 border border-white/20 bg-brand-navy/50 backdrop-blur-md rounded-full">
+                    <i class="fas fa-trophy text-brand-gold text-xs"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white">Smirnoff BOTB Champion</span>
+                </div>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="animate-up delay-200 font-header text-[4rem] md:text-[8rem] lg:text-[10rem] leading-none text-white uppercase mb-2 drop-shadow-2xl">
+                VJ Dave
+            </h1>
+            
+            <!-- Subtitle with Outline Effect -->
+            <h2 class="animate-up delay-200 font-header text-[2.5rem] md:text-[5rem] leading-none uppercase mb-8">
+                The <span class="text-outline">Thunder</span>
+            </h2>
+
+            <!-- Description -->
+            <p class="animate-up delay-300 text-gray-300 text-base md:text-xl font-light max-w-2xl mx-auto leading-relaxed mb-10">
+                Mombasa's premier entertainment brand. Dominating radio waves and main stages with the finest Afrobeats, Gengetone, and Amapiano.
+            </p>
+
+            <!-- Buttons -->
+            <div class="animate-up delay-300 flex flex-col md:flex-row gap-4 justify-center items-center">
+                <a href="#contact" class="w-full md:w-auto bg-white text-brand-navy px-10 py-4 font-header text-xl uppercase tracking-widest hover:bg-gray-200 transition">
+                    Book The Thunder
+                </a>
+                <a href="#mixes" class="w-full md:w-auto border border-white/30 text-white px-10 py-4 font-header text-xl uppercase tracking-widest hover:bg-white hover:text-brand-navy transition flex items-center justify-center gap-3">
+                    <i class="fas fa-play text-sm"></i> Latest Mixes
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-white/40 hidden md:block">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- STATS STRIP -->
+    <div class="bg-brand-navy border-t border-b border-white/10">
+        <div class="container mx-auto px-6 py-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/10">
+                <div>
+                    <span class="block font-header text-3xl md:text-4xl text-white">2013</span>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-400">Est. Mombasa</span>
+                </div>
+                <div>
+                    <span class="block font-header text-3xl md:text-4xl text-white">Top 4</span>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-400">NRG MVP Finalist</span>
+                </div>
+                <div>
+                    <span class="block font-header text-3xl md:text-4xl text-white">500+</span>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-400">Live Shows</span>
+                </div>
+                <div>
+                    <span class="block font-header text-3xl md:text-4xl text-white">#1</span>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-400">Coast Radio DJ</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION (Split Layout) -->
+    <section id="about" class="py-20 md:py-32 bg-brand-dark overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                
+                <!-- Image Side -->
+                <div class="w-full md:w-1/2 relative group">
+                    <div class="absolute top-4 left-4 w-full h-full border-2 border-brand-navy z-0 group-hover:top-2 group-hover:left-2 transition-all duration-500"></div>
+                    <!-- Make sure about.jpg exists -->
+                    <img src="images/about.jpg" alt="VJ Dave Profile" class="relative z-10 w-full object-cover shadow-2xl grayscale group-hover:grayscale-0 transition duration-700 min-h-[400px]">
+                </div>
+
+                <!-- Text Side -->
+                <div class="w-full md:w-1/2">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="h-[1px] w-12 bg-brand-navy"></div>
+                        <span class="text-brand-navy font-bold text-xs uppercase tracking-[0.3em]">Biography</span>
+                    </div>
+                    
+                    <h2 class="font-header text-4xl md:text-6xl text-white uppercase leading-tight mb-8">
+                        Born to <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Control the Crowd</span>
+                    </h2>
+
+                    <div class="space-y-6 text-gray-400 font-light leading-relaxed">
+                        <p>
+                            <strong>David Masake</strong> (VJ Dave) was born on June 28th, 1991, into a family where music played daily. This upbringing fostered his deep passion for music from an early age.
+                        </p>
+                        <p>
+                            His DJ journey began in 2013 after attending the Pioneer DJ Convention at Nickdee Academy. Inspired by witnessing various DJs showcase their skills, he immediately fell in love with the art and enrolled at <strong>Home Boyz DJ Academy (MTA)</strong>.
+                        </p>
+                        <p>
+                            Through hard work and resilience, VJ Dave competed in NRG MVP and emerged an impressive <strong>No. 4 finalist countrywide</strong>. Pioneer Kenyan DJs like DJ Kym (Nickdee), DJ Joe Mfalme, DJ Nijo, and Cream Dela Cream have been key inspirations to his unique style.
+                        </p>
+                        <p>
+                            In 2016, VJ Dave joined <strong>Baraka FM 95.5</strong> as a part-time radio DJ, hosting "The Lane" every Friday (3-7PM) and "Saturday Night Live" (8PM-Midnight). His talent for playing all genres across various audiences and age groups quickly made him a favorite.
+                        </p>
+                        <p>
+                            Early 2018 brought him to <strong>Raia TV</strong>, a popular entertainment show airing Thursdays at 10PM countrywide, where he creates music content including weekly countdowns and mixes.
+                        </p>
+                        <div class="bg-brand-navy/20 border-l-4 border-brand-navy p-6 my-6">
+                            <p class="text-white italic text-lg">
+                                "On March 7th, 2020, I was crowned champion of Smirnoff Battle of the Beats Season 2 (Mombasa Edition). Going head-to-head with DJ Mostwanted, I fully embraced both the judges and the crowd. That's when 'The Thunder' truly arrived."
+                            </p>
+                        </div>
+                        <p>
+                            In 2020, he secured his position as the official radio DJ at <strong>Sauti Ya Pwani FM</strong> in Mombasa, hosting the captivating show "Jioni Bomba" alongside Anitta Santuri and Meshack Jilani every Friday.
+                        </p>
+                        <p>
+                            Beyond radio and TV, VJ Dave's audio and video mixtapes dominate the streets, playing in almost all matatus across Coast Province and nationwide. He also teaches the next generation of DJs as a lecturer at <strong>S.K.E.D Academy</strong>.
+                        </p>
+                        <p class="text-white font-semibold">
+                            It is his continued hard work, drive, and resilience that has earned VJ Dave the tagline "THE THUNDER."
+                        </p>
+                    </div>
+
+                    <div class="mt-8 flex gap-4">
+                        <a href="#contact" class="text-white border-b border-white pb-1 text-sm font-bold uppercase tracking-widest hover:text-gray-300 transition">Book VJ Dave</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MIXES SECTION (Grid Layout) -->
+    <section id="mixes" class="py-20 bg-[#050810] border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="font-header text-5xl text-white uppercase">The Sound</h2>
+                    <p class="text-gray-400 mt-2 font-light">Curated vibes. Stream instantly.</p>
+                </div>
+                <a href="https://www.youtube.com/c/VjDave" target="_blank" class="px-6 py-3 border border-white/10 rounded-full hover:bg-white hover:text-black transition text-xs font-bold uppercase tracking-widest">
+                    View YouTube Channel
+                </a>
+            </div>
+
+            <!-- The Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Mix Card 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-video bg-gray-800 mb-4 rounded-sm">
+                        <!-- Replace src with your mix image or use action.jpg -->
+                        <img src="images/action.jpg" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-100 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-transparent transition">
+                            <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg transform scale-90 opacity-80 group-hover:scale-100 group-hover:opacity-100 transition">
+                                <i class="fas fa-play text-black text-xl ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-header text-xl text-white uppercase group-hover:text-brand-gold transition">Afrobeats 2025</h3>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider mt-1">Club Mix • Vol 1</p>
+                        </div>
+                        <span class="text-xs font-bold text-gray-600 border border-gray-700 px-2 py-1 rounded">1:20:00</span>
+                    </div>
+                </div>
+
+                <!-- Mix Card 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-video bg-gray-800 mb-4 rounded-sm">
+                        <img src="images/vibe.jpg" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-100 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-transparent transition">
+                            <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg transform scale-90 opacity-80 group-hover:scale-100 group-hover:opacity-100 transition">
+                                <i class="fas fa-play text-black text-xl ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-header text-xl text-white uppercase group-hover:text-brand-gold transition">Gengetone Anthem</h3>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider mt-1">Street Culture</p>
+                        </div>
+                        <span class="text-xs font-bold text-gray-600 border border-gray-700 px-2 py-1 rounded">58:00</span>
+                    </div>
+                </div>
+
+                <!-- Mix Card 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-video bg-gray-800 mb-4 rounded-sm">
+                        <img src="images/hero.jpg" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-100 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-transparent transition">
+                            <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg transform scale-90 opacity-80 group-hover:scale-100 group-hover:opacity-100 transition">
+                                <i class="fas fa-play text-black text-xl ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-header text-xl text-white uppercase group-hover:text-brand-gold transition">Amapiano Sunset</h3>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider mt-1">Diani Vibes</p>
+                        </div>
+                        <span class="text-xs font-bold text-gray-600 border border-gray-700 px-2 py-1 rounded">1:45:00</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO / AWARDS -->
+    <section id="portfolio" class="py-20 bg-brand-dark">
+        <div class="container mx-auto px-6">
+            
+            <!-- Awards Section -->
+            <div class="mb-20">
+                <h2 class="font-header text-4xl text-white uppercase text-center mb-4">Awards & Recognition</h2>
+                <p class="text-gray-400 text-center mb-12 font-light">Excellence recognized across the entertainment industry</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Award 1 -->
+                    <div class="glass-card p-6 text-center hover:bg-white/5 transition duration-300">
+                        <i class="fas fa-trophy text-brand-gold text-3xl mb-4"></i>
+                        <h3 class="font-bold text-white uppercase text-sm">Winner</h3>
+                        <p class="text-xs text-gray-400 mt-2">Smirnoff BOTB Season 2</p>
+                        <p class="text-xs text-brand-gold mt-1">Mombasa Edition - 2020</p>
+                    </div>
+                    <!-- Award 2 -->
+                    <div class="glass-card p-6 text-center hover:bg-white/5 transition duration-300">
+                        <i class="fas fa-award text-white text-3xl mb-4"></i>
+                        <h3 class="font-bold text-white uppercase text-sm">DJ of the Year</h3>
+                        <p class="text-xs text-gray-400 mt-2">Pwani Celebrity Awards</p>
+                        <p class="text-xs text-brand-gold mt-1">2017</p>
+                    </div>
+                    <!-- Award 3 -->
+                    <div class="glass-card p-6 text-center hover:bg-white/5 transition duration-300">
+                        <i class="fas fa-star text-white text-3xl mb-4"></i>
+                        <h3 class="font-bold text-white uppercase text-sm">DJ of the Year</h3>
+                        <p class="text-xs text-gray-400 mt-2">Vibe City Awards</p>
+                        <p class="text-xs text-brand-gold mt-1">2017</p>
+                    </div>
+                    <!-- Award 4 -->
+                    <div class="glass-card p-6 text-center hover:bg-white/5 transition duration-300">
+                        <i class="fas fa-crown text-white text-3xl mb-4"></i>
+                        <h3 class="font-bold text-white uppercase text-sm">Breakthrough DJ</h3>
+                        <p class="text-xs text-gray-400 mt-2">Stylus DJ Awards</p>
+                        <p class="text-xs text-brand-gold mt-1">2016</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Portfolio Section -->
+            <div>
+                <h2 class="font-header text-4xl text-white uppercase text-center mb-4">Brand Portfolio</h2>
+                <p class="text-gray-400 text-center mb-12 font-light">Major gigs and events across Kenya</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Portfolio Item 1 -->
+                    <div class="glass-card p-8 hover:bg-white/5 transition duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div class="text-brand-gold text-2xl mt-1">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white uppercase mb-2 group-hover:text-brand-gold transition">Telkom Kenya</h3>
+                                <p class="text-sm text-gray-400">Grand Launch Tour - Mombasa</p>
+                                <p class="text-sm text-gray-400 mt-1">Multiple locations across Coast Province</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 2 -->
+                    <div class="glass-card p-8 hover:bg-white/5 transition duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div class="text-brand-gold text-2xl mt-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white uppercase mb-2 group-hover:text-brand-gold transition">Coast Expansion</h3>
+                                <p class="text-sm text-gray-400">Grand Openings</p>
+                                <p class="text-sm text-gray-400 mt-1">Malindi • Diani • Kilifi</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Item 3 -->
+                    <div class="glass-card p-8 hover:bg-white/5 transition duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div class="text-brand-gold text-2xl mt-1">
+                                <i class="fas fa-city"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white uppercase mb-2 group-hover:text-brand-gold transition">Mombasa & Nairobi</h3>
+                                <p class="text-sm text-gray-400">Major venues and hot spots</p>
+                                <p class="text-sm text-gray-400 mt-1">Clubs • Festivals • Corporate Events</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="mt-12 text-center">
+                    <p class="text-gray-400 font-light">VJ Dave's mixtapes dominate matatus across Coast Province and nationwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact" class="py-20 bg-[#0b0d14] border-t border-white/5">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="bg-brand-navy p-8 md:p-16 rounded-sm shadow-2xl relative overflow-hidden">
+                <!-- Decorative BG Element -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row gap-12">
+                    
+                    <!-- Info -->
+                    <div class="w-full md:w-1/3">
+                        <h2 class="font-header text-4xl text-white uppercase mb-6">Booking</h2>
+                        <p class="text-gray-300 font-light mb-8">Available for clubs, festivals, weddings, and corporate events across East Africa.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 text-gray-300">
+                                <i class="fas fa-envelope text-brand-gold"></i>
+                                <span class="text-sm">davemassake@gmail.com</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-gray-300">
+                                <i class="fas fa-phone text-brand-gold"></i>
+                                <span class="text-sm">+254 720 131 749</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-gray-300">
+                                <i class="fas fa-map-marker-alt text-brand-gold"></i>
+                                <span class="text-sm">Mombasa, Kenya</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 mt-8 text-xl text-white">
+                            <a href="https://www.facebook.com/VJ-DAVE" target="_blank" class="hover:text-brand-gold transition"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/vjdave254" target="_blank" class="hover:text-brand-gold transition"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/c/VjDave" target="_blank" class="hover:text-brand-gold transition"><i class="fab fa-youtube"></i></a>
+                            <a href="https://twitter.com/vjdave254" target="_blank" class="hover:text-brand-gold transition"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <div class="w-full md:w-2/3">
+                        <form class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <input type="text" placeholder="NAME" class="w-full bg-black/30 border border-white/10 text-white p-4 focus:border-white focus:outline-none placeholder-gray-500 font-body text-sm">
+                                <input type="text" placeholder="PHONE" class="w-full bg-black/30 border border-white/10 text-white p-4 focus:border-white focus:outline-none placeholder-gray-500 font-body text-sm">
+                            </div>
+                            <input type="email" placeholder="EMAIL" class="w-full bg-black/30 border border-white/10 text-white p-4 focus:border-white focus:outline-none placeholder-gray-500 font-body text-sm">
+                            
+                            <select class="w-full bg-black/30 border border-white/10 text-gray-400 p-4 focus:border-white focus:outline-none font-body text-sm">
+                                <option>SELECT EVENT TYPE</option>
+                                <option>Corporate</option>
+                                <option>Wedding</option>
+                                <option>Club / Festival</option>
+                            </select>
+
+                            <textarea rows="4" placeholder="TELL US ABOUT THE EVENT" class="w-full bg-black/30 border border-white/10 text-white p-4 focus:border-white focus:outline-none placeholder-gray-500 font-body text-sm"></textarea>
+                            
+                            <button type="button" class="w-full bg-white text-brand-navy font-bold uppercase tracking-widest py-4 hover:bg-brand-gold hover:text-white transition duration-300 text-sm">
+                                Send Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-8 border-t border-white/5 text-center">
+        <div class="container mx-auto px-6">
+            <img src="images/logo.png" class="h-8 mx-auto bg-white rounded-full p-0.5 mb-4 opacity-50 grayscale hover:grayscale-0 transition">
+            <p class="text-gray-600 text-[10px] uppercase tracking-[0.2em]">&copy; 2025 VJ Dave "The Thunder". All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Change icon
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+    </script>
+
+</body>
+</html>
